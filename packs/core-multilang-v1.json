@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "lang": "multilang",
+  "author": "Lucas Guzmán + community seed",
+  "rules": [
+    { "cat": "urg",  "w": 20, "rx": "(suspendido|suspensión inminente|hesabınız askıya|اکاؤنٹ معطل|حساب کاربری مسدود)" },
+    { "cat": "bait", "w": 15, "rx": "(refund approved|devolución aprobada|iade onay|واپسی منظور|بازپرداخت تایید)" },
+    { "cat": "secret","w": 25, "rx": "(two-step code|código de dos pasos|iki adımlı kod|دو مرحلہ کوڈ|کد دومرحله‌ای)" },
+    { "cat": "chan", "w": 10, "rx": "(telegram me|contact me on telegram|telegramdan yaz|ٹیلیگرام پر|در تلگرام)" },
+    { "cat": "link", "w": 20, "rx": "(login-verify|account-alert|security-center\\.)" },
+    { "cat": "auth", "w": 10, "rx": "(courier|customs|aduana|kargo|gümrük|کسٹم|گمرک)" }
+  ]
+}
