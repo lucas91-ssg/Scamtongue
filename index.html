@@ -3,69 +3,105 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SCAMTONGUE v2 — Immunity Suite · offline · zero-knowledge</title>
-<meta name="description" content="Six-engine offline cyber-defense suite: scam grammar, link forensics, email header forensics, data-rights letters, SHA-256 signed community rule-packs. Zero-knowledge by design.">
+<title>SCAMTONGUE v2.1 — Immunity Suite · Attack Lab · Zero-Knowledge</title>
+<meta name="description" content="Eight-engine offline cyber-defense suite with proven-attack lab, ethical-hacker drills, email/link forensics, data-rights letters and SHA-256 signed community rule-packs. Zero-knowledge by design.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23111827'/><text x='50' y='70' font-size='56' text-anchor='middle'>🛡</text></svg>">
 <style>
 :root{--bg:#0b1020;--card:#131a2e;--line:#26304a;--ink:#e8ecf8;--mut:#93a0bd;--ok:#34d399;--warn:#fbbf24;--hi:#fb923c;--crit:#f87171;--teal:#22d3ee}
 *{box-sizing:border-box;margin:0;padding:0}body{background:radial-gradient(900px 420px at 85% -10%,rgba(34,211,238,.09),transparent),radial-gradient(700px 380px at -10% 40%,rgba(99,102,241,.08),transparent),var(--bg);color:var(--ink);font-family:system-ui,'Noto Naskh Arabic','Noto Sans Arabic',sans-serif;line-height:1.6;padding:14px 12px 70px}
 html[dir="rtl"] body{font-family:'Noto Naskh Arabic',system-ui,sans-serif}
-header{max-width:820px;margin:0 auto 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-h1{font-size:20px}h1 b{color:var(--teal)}
+header{max-width:860px;margin:0 auto 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h1{font-size:20px;animation:glow 3s ease-in-out infinite}h1 b{color:var(--teal)}
+@keyframes glow{0%,100%{text-shadow:0 0 8px rgba(34,211,238,.25)}50%{text-shadow:0 0 22px rgba(34,211,238,.6)}}
 .zk{font-size:10px;font-weight:800;color:var(--ok);border:1px solid rgba(52,211,153,.4);background:rgba(52,211,153,.08);border-radius:999px;padding:4px 9px}
 select,input,textarea{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13.5px;width:100%}
-select{margin-inline-start:auto;width:auto}
-nav{max-width:820px;margin:0 auto 12px;display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+header select{margin-inline-start:auto;width:auto}
+nav{max-width:860px;margin:0 auto 12px;display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
 nav button{flex:none;background:var(--card);color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:800;cursor:pointer}
-nav button.on{color:#041018;background:linear-gradient(135deg,#22d3ee,#6366f1);border-color:transparent}
-main{max-width:820px;margin:0 auto}
-section{display:none}section.on{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
-textarea{min-height:110px;resize:vertical;font-family:ui-monospace,monospace}
+nav button.on{color:#041018;background:linear-gradient(135deg,#22d3ee,#6366f1);border-color:transparent;box-shadow:0 0 18px rgba(34,211,238,.35)}
+main{max-width:860px;margin:0 auto}
+section{display:none}section.on{display:block;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:.2;transform:translateY(6px)}to{opacity:1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#22d3ee,transparent);opacity:.7}
+textarea{min-height:100px;resize:vertical;font-family:ui-monospace,monospace;font-size:12.5px}
 .row{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
-button.act,.lbl{flex:1;min-width:130px;background:linear-gradient(135deg,#22d3ee,#6366f1);color:#041018;border:0;border-radius:12px;padding:12px;font-weight:800;font-size:13px;cursor:pointer}
+button.act,.lbl{flex:1;min-width:120px;background:linear-gradient(135deg,#22d3ee,#6366f1);color:#041018;border:0;border-radius:12px;padding:12px;font-weight:800;font-size:13px;cursor:pointer}
 button.gh,.lbl.gh{background:var(--card);color:var(--teal);border:1.5px solid rgba(34,211,238,.4)}
+button.warn{background:linear-gradient(135deg,#fb923c,#f87171);color:#1a0505}
 .lbl{display:inline-flex;align-items:center;justify-content:center;gap:6px}
 input[type=file]{display:none}
 .out{font-size:13.5px}
 .score{display:flex;align-items:center;gap:14px;margin-bottom:10px}
-.dial{width:70px;height:70px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#041018;flex:none}
+.dial{width:66px;height:66px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#041018;flex:none;animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.6)}to{transform:scale(1)}}
 .flag{border:1px solid var(--line);border-inline-start:4px solid var(--warn);border-radius:12px;padding:10px;margin-bottom:8px;background:rgba(255,255,255,.02)}
-.flag b{display:block}
-.flag code{display:block;color:var(--mut);font-size:11.5px;margin-top:3px;word-break:break-word}
+.flag b{display:block}.flag code{display:block;color:var(--mut);font-size:11.5px;margin-top:3px;word-break:break-word}
 .okbox{border:1px solid rgba(52,211,153,.35);background:rgba(52,211,153,.07);border-radius:12px;padding:10px;margin-bottom:8px}
+.con{background:#050a12;color:#7cfc9a;font:11.5px/1.55 ui-monospace,monospace;border:1px solid #14304a;border-radius:12px;padding:10px;min-height:140px;max-height:280px;overflow:auto;white-space:pre-wrap}
+.con::after{content:"▊";animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+.demo{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin-bottom:7px;font-size:12.5px;background:rgba(255,255,255,.02)}
+.demo button{flex:none;min-width:0;flex-basis:auto;padding:8px 12px;font-size:11.5px}
+.demo .nm{flex:1}.demo .tp{color:var(--mut);font-size:10.5px}
+.drill{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.drill .q{font-weight:800;margin-bottom:8px}
+.drill button{display:block;width:100%;text-align:start;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin:5px 0;font-size:12.5px;color:var(--ink);cursor:pointer}
+.drill button.ok{border-color:var(--ok);background:rgba(52,211,153,.12)}
+.drill button.bad{border-color:var(--crit);background:rgba(248,113,113,.12)}
+.drill .why{color:var(--mut);font-size:12px;margin-top:6px}
+.proj{display:block;text-decoration:none}
+.proj h4{font-size:14.5px;margin-bottom:4px}.proj p{font-size:12.5px;color:var(--mut)}
+.proj .tg{font-size:10px;font-weight:800;color:var(--ok);letter-spacing:.5px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.chip{font-size:10.5px;font-weight:800;color:var(--teal);border:1px solid rgba(34,211,238,.35);background:rgba(34,211,238,.08);border-radius:999px;padding:5px 11px}
+.bar{height:8px;border-radius:99px;background:#1e2740;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#22d3ee,#34d399)}
+pre.letter{background:#0d1424;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:11.5px;overflow-x:auto;white-space:pre-wrap}
 .mut{color:var(--mut);font-size:12px}
-.bar{height:8px;border-radius:99px;background:#1e2740;overflow:hidden;margin:4px 0 10px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#22d3ee,#34d399)}
-pre{background:#0d1424;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:11.5px;overflow-x:auto;white-space:pre-wrap}
-footer{max-width:820px;margin:20px auto 0;color:var(--mut);font-size:11px;text-align:center}
+footer{max-width:860px;margin:20px auto 0;color:var(--mut);font-size:11px;text-align:center}
 @media print{header,nav,footer,.noprint{display:none!important}body{background:#fff;color:#000}.card{border:0}}
 </style>
 </head>
 <body>
-<header><h1>🛡 SCAM<b>TONGUE</b> <span class="mut">v2 · IMMUNITY SUITE</span></h1><span class="zk" data-k="zk">ZERO-KNOWLEDGE · OFFLINE</span>
+<header><h1>🛡 SCAM<b>TONGUE</b> <span class="mut">v2.1 · IMMUNITY SUITE</span></h1><span class="zk" data-k="zk">ZERO-KNOWLEDGE · OFFLINE</span>
 <select id="lang"><option value="en">English</option><option value="es">Español</option><option value="tr">Türkçe</option><option value="ur">اردو</option><option value="fa">دری</option></select></header>
-<nav id="tabs"></nav>
+<nav id="tabs">
+<button data-m="m-msg" class="on" data-k="tb1">🎣 Message</button><button data-m="m-link" data-k="tb2">🔗 Link</button><button data-m="m-mail" data-k="tb3">📧 Email</button><button data-m="m-rights" data-k="tb4">⚖️ Rights</button><button data-m="m-pack" data-k="tb5">🧬 Packs</button><button data-m="m-lab" data-k="tb6">⚔️ Attack Lab</button><button data-m="m-proof" data-k="tb7">🏆 Drills</button><button data-m="m-work" data-k="tb8">🏗 Projects</button>
+</nav>
 <main>
-<section id="m-msg" class="on"><div class="card"><p class="mut" data-k="tag1">Scam grammar analyzer: urgency, secrecy, bait, fake authority, OTP harvesting, disguised links, channel-shift, panic styling — in the message's own language.</p>
+<section id="m-msg" class="on"><div class="card"><p class="mut" data-k="tag1">Scam grammar analyzer.</p>
 <textarea id="txt" data-kph="ph1" placeholder="Paste SMS / WhatsApp / email…"></textarea>
 <div class="row"><button class="act" id="goMsg" data-k="an">Analyze</button><label class="lbl gh" for="pack">📦 <span data-k="lp">Load rule-pack</span></label><input type="file" id="pack" accept=".json"><button class="gh" id="cpMsg" data-k="cp">Copy report</button></div>
 <div class="out" id="outMsg"></div></div></section>
-<section id="m-link"><div class="card"><p class="mut" data-k="tag2">Link forensics: homoglyph decode (Cyrillic/Greek), typosquatting vs real brands, punycode xn--, abusive TLDs, raw IPs, shorteners, ports.</p>
+<section id="m-link"><div class="card"><p class="mut" data-k="tag2">Link forensics.</p>
 <input id="url" placeholder="https://…" data-kph="ph2">
 <div class="row"><button class="act" id="goLink" data-k="chk">Dissect link</button></div><div class="out" id="outLink"></div></div></section>
-<section id="m-mail"><div class="card"><p class="mut" data-k="tag3">Email header forensics: paste FULL headers. Parses SPF / DKIM / DMARC from Authentication-Results and cross-checks From vs Return-Path vs Reply-To.</p>
+<section id="m-mail"><div class="card"><p class="mut" data-k="tag3">Email header forensics.</p>
 <textarea id="hdr" data-kph="ph3" placeholder="Authentication-Results: …&#10;From: …&#10;Return-Path: …"></textarea>
 <div class="row"><button class="act" id="goMail" data-k="chk2">Forensics</button></div><div class="out" id="outMail"></div></div></section>
-<section id="m-rights"><div class="card"><p class="mut" data-k="tag4">Data-rights engine: generates a formal request under the law that applies to the data holder, with statutory window and ready-to-send letter.</p>
+<section id="m-rights"><div class="card"><p class="mut" data-k="tag4">Data-rights engine.</p>
 <label class="mut" data-k="l1">Data holder's jurisdiction</label><select id="rLaw"><option value="GDPR">EU/EEA — GDPR</option><option value="UKGDPR">United Kingdom — UK GDPR</option><option value="KVKK">Türkiye — KVKK</option><option value="DPDP">India — DPDP Act</option><option value="PIPL">China — PIPL</option><option value="AR">Argentina — Ley 25.326</option><option value="PK">Pakistan — PDPA (draft)</option></select>
 <label class="mut" data-k="l2">Request type</label><select id="rType"><option value="access">Access / copy of my data</option><option value="erase">Erasure / deletion</option><option value="port">Portability / export</option><option value="obj">Objection / stop processing</option></select>
 <label class="mut" data-k="l3">Letter language</label><select id="rLang"><option value="en">English</option><option value="es">Español</option></select>
 <div class="row"><button class="act" id="goRights" data-k="gen">Generate letter</button><button class="gh" id="cpRights" data-k="cp">Copy</button></div><div class="out" id="outRights"></div></div></section>
-<section id="m-pack"><div class="card"><p class="mut" data-k="tag5">Pack Studio: build community rule-packs, validate them and sign with SHA-256 (WebCrypto). Share the pack AND its fingerprint by voice/Bluetooth; receivers verify both match.</p>
+<section id="m-pack"><div class="card"><p class="mut" data-k="tag5">Pack Studio: SHA-256 signed community rule-packs.</p>
 <textarea id="packJson" placeholder='{ "version":1, "lang":"fa", "rules":[ {"cat":"urg","w":20,"rx":"(فوری|همین امروز)"} ] }'></textarea>
 <div class="row"><button class="act" id="goSign" data-k="sign">Validate + sign</button><button class="gh" id="goExp" data-k="exp">Export .json</button><label class="lbl gh" for="packV">✅ <span data-k="imp">Verify imported pack</span></label><input type="file" id="packV" accept=".json"></div>
 <div class="out" id="outPack"></div></div></section>
+<section id="m-lab"><div class="card"><h3>⚔️ Proven-Attack Lab</h3><p class="mut">Ten field samples: eight synthetic reconstructions of real scam patterns (SMS/WhatsApp/email/URL/headers) in five languages, plus two CLEAN samples to prove the suite does not cry wolf. Everything runs on-device.</p>
+<div id="demos"></div>
+<div class="row"><button class="warn" id="goSuite">▶ Run full suite (10 samples)</button></div>
+<pre class="con" id="con"></pre>
+<p class="mut" style="margin-top:8px">⚖️ Ethical use only: samples are reconstructions for defense training; no real victim data; responsible disclosure respected.</p></div></section>
+<section id="m-proof"><div class="card"><h3>🏆 Ethical-Hacker Drills</h3><p class="mut">Three live drills. Score 3/3 to earn the analyst eye. Answers explain the forensic reason, not just the letter.</p>
+<div id="drill"></div><div class="out" id="drillScore"></div></div></section>
+<section id="m-work"><div class="card"><h3>🏗 Projects & ethical-hacker proof</h3><p class="mut">Every claim below is a live, inspectable artifact — not a slide.</p>
+<a class="card proj" href="https://lucas91-ssg.github.io/zihin/" target="_blank" rel="noopener"><span class="tg">LIVE · TÜRKİYE 🇹🇷</span><h4>Zihin — mental-health platform</h4><p>Security proof: AES-256-GCM on-device vault, PBKDF2 150k, zero third-party SDKs, strict CSP, clinical RBAC, KVKK-aligned.</p></a>
+<a class="card proj" href="https://lucas91-ssg.github.io/Nexusshoop/" target="_blank" rel="noopener"><span class="tg">LIVE · 5 MARKETS</span><h4>NexusShop — COD marketplace</h4><p>Security proof: no card data ever stored (cash-on-delivery + WhatsApp checkout), client-side order data, no ad trackers.</p></a>
+<a class="card proj" href="https://github.com/lucas91-ssg" target="_blank" rel="noopener"><span class="tg">CLIENT-SIDE · ZERO-KNOWLEDGE</span><h4>NeuralDefense — SME scanner</h4><p>Security proof: threat analysis, data masking and SPF/DKIM/DMARC forensics entirely in-browser; no byte leaves the device.</p></a>
+<a class="card proj" href="https://github.com/lucas91-ssg/Nexuslang" target="_blank" rel="noopener"><span class="tg">OPEN REPO · MIT</span><h4>Nexuslang — TR→Python language</h4><p>Security proof: offline transpiler with zero network calls, string-safe parser, unit-test review kit.</p></a>
+<a class="card proj" href="https://lucas91-ssg.github.io/Cyber-Foundations-Course/" target="_blank" rel="noopener"><span class="tg">IMPACT · AFGHANISTAN 🇦🇫</span><h4>Cyber Foundations — offline course</h4><p>Security proof: no accounts, no telemetry, progress only on-device, cache-first service worker, Bluetooth distribution.</p></a>
+<div class="chips"><span class="chip">✅ QUALYS TRURISK FOUNDATIONS · 12/2026</span><span class="chip">UNGM #1320651</span><span class="chip">⏳ ISC2 CC</span><span class="chip">⏳ FORTINET NSE 1-3</span><span class="chip">⏳ QUALYS VMDR</span><span class="chip">🛡 DEFENSIVE RESEARCH ONLY</span></div>
+</div></section>
 <section id="m-shield"><div class="card"><h3 data-k="sh1">🛡 Your Shield Score</h3><div id="outShield"></div>
 <div class="row noprint"><button class="gh" id="goPrint" data-k="pr">Print family protocol</button></div></div>
 <div class="card" id="proto"><h3>👨‍👩‍👧 Family Cyber Protocol (v1)</h3><ul style="margin:8px 0 0 18px;font-size:13px">
@@ -76,117 +112,7 @@ footer{max-width:820px;margin:20px auto 0;color:var(--mut);font-size:11px;text-a
 <li>Rule 5 — One USB backup per month; one restore test per month.</li>
 <li>Rule 6 — Doubt is not rudeness. Doubt is protocol.</li></ul></div></section>
 </main>
-<footer>MIT · SCAMTONGUE v2 Immunity Suite · UNGM #1320651 · rule-packs & translations by the Kabul study circle (Dari) and Pakistan community (Urdu) · github.com/lucas91-ssg/scamtongue</footer>
-<script>
-"use strict";
-/* ---------- i18n chrome (terse, 5 langs) ---------- */
-const UI={
-en:{zk:"ZERO-KNOWLEDGE · OFFLINE",tabs:["🎣 Message","🔗 Link","📧 Email","⚖️ Rights","🧬 Packs","🛡 Shield"],tag1:"Scam grammar analyzer: urgency, secrecy, bait, fake authority, OTP harvesting, disguised links, channel-shift, panic styling — in the message's own language.",ph1:"Paste SMS / WhatsApp / email…",an:"Analyze",lp:"Load rule-pack",cp:"Copy report",tag2:"Link forensics: homoglyph decode (Cyrillic/Greek), typosquatting vs real brands, punycode xn--, abusive TLDs, raw IPs, shorteners, ports.",ph2:"https://…",chk:"Dissect link",tag3:"Email header forensics: paste FULL headers. Parses SPF / DKIM / DMARC from Authentication-Results and cross-checks From vs Return-Path vs Reply-To.",ph3:"Authentication-Results: …\nFrom: …\nReturn-Path: …",chk2:"Forensics",tag4:"Data-rights engine: generates a formal request under the law that applies to the data holder, with statutory window and ready-to-send letter.",l1:"Data holder's jurisdiction",l2:"Request type",l3:"Letter language",gen:"Generate letter",tag5:"Pack Studio: build community rule-packs, validate them and sign with SHA-256 (WebCrypto). Share the pack AND its fingerprint by voice/Bluetooth; receivers verify both match.",sign:"Validate + sign",exp:"Export .json",imp:"Verify imported pack",sh1:"🛡 Your Shield Score",pr:"Print family protocol",lv:["LOW RISK","MEDIUM RISK","HIGH RISK","CRITICAL — SCAM PATTERN"],adv:"What to do now",adv1:"Verify on a second channel: call the official number on your card or website — never the one in the message.",adv2:"Never share OTP, CVV or passwords: no real bank, court or scholarship asks for them by message.",adv3:"Type the official address yourself; never tap links inside warnings or prize notices.",adv4:"Forward it to your bank or family group before acting. Doubt is protocol.",f:{urg:"Urgency pressure: manufactured deadlines so you act before you think.",sec:"Secrecy request: legitimate institutions never ask you to hide an operation.",bait:"Too-good bait: prizes, scholarships or bonuses out of nowhere are the classic hook.",auth:"Authority impersonation: bank, tax office or police names used to freeze your doubt.",secret:"Secret harvesting: OTP/CVV/password requested = theft in progress.",link:"Suspicious link: shortened, raw-IP or look-alike domain instead of the official site.",chan:"Channel shift: pushing you to call/text a private number outside official apps.",sty:"Alarm styling: caps, exclamation marks and siren emojis engineered to trigger panic."}},
-es:{zk:"CERO CONOCIMIENTO · OFFLINE",tabs:["🎣 Mensaje","🔗 Link","📧 Email","⚖️ Derechos","🧬 Packs","🛡 Escudo"],tag1:"Analizador de gramática de estafa: urgencia, secreto, cebo, falsa autoridad, cosecha de OTP, links disfrazados, cambio de canal, estilo de pánico — en el idioma del mensaje.",ph1:"Pegá SMS / WhatsApp / email…",an:"Analizar",lp:"Cargar rule-pack",cp:"Copiar reporte",tag2:"Forense de links: decodifica homoglifos (cirílico/griego), typosquatting vs marcas reales, punycode xn--, TLDs abusivos, IPs crudas, acortadores, puertos.",ph2:"https://…",chk:"Diseccionar link",tag3:"Forense de headers: pegá los headers COMPLETOS. Parsea SPF/DKIM/DMARC de Authentication-Results y cruza From vs Return-Path vs Reply-To.",ph3:"Authentication-Results: …\nFrom: …\nReturn-Path: …",chk2:"Forense",tag4:"Motor de derechos: genera una solicitud formal bajo la ley que aplica al responsable de datos, con plazo legal y carta lista para enviar.",l1:"Jurisdicción del responsable",l2:"Tipo de solicitud",l3:"Idioma de la carta",gen:"Generar carta",tag5:"Pack Studio: creá packs de reglas comunitarios, validalos y firmalos con SHA-256 (WebCrypto). Compartí el pack Y su fingerprint por voz/Bluetooth; quien recibe verifica que coincidan.",sign:"Validar + firmar",exp:"Exportar .json",imp:"Verificar pack importado",sh1:"🛡 Tu Shield Score",pr:"Imprimir protocolo familiar",lv:["RIESGO BAJO","RIESGO MEDIO","RIESGO ALTO","CRÍTICO — PATRÓN DE ESTAFA"],adv:"Qué hacer ahora",adv1:"Verificá por un segundo canal: llamá al número oficial de tu tarjeta o web, nunca al del mensaje.",adv2:"Nunca compartas OTP, CVV o contraseñas: ningún banco, juzgado o beca real los pide por mensaje.",adv3:"Escribí vos la dirección oficial; nunca toques links dentro de avisos o premios.",adv4:"Reenvialo a tu banco o grupo familiar antes de actuar. La duda es protocolo.",f:{urg:"Presión de urgencia: deadlines inventados para que actúes antes de pensar.",sec:"Pedido de secreto: ninguna institución real te pide ocultar una operación.",bait:"Cebo demasiado bueno: premios, becas o bonos de la nada son el anzuelo clásico.",auth:"Suplantación de autoridad: nombres de banco, impuestos o policía para congelar tu duda.",secret:"Cosecha de secretos: pedir OTP/CVV/contraseña = robo en progreso.",link:"Link sospechoso: acortador, IP cruda o dominio clonado en vez del sitio oficial.",chan:"Cambio de canal: te empujan a llamar/escribir a un número privado fuera de las apps oficiales.",sty:"Estilo de alarma: mayúsculas, exclamaciones y emojis de sirena para disparar pánico."}},
-tr:{zk:"SIFIR BİLGİ · ÇEVRİMDIŞI",tabs:["🎣 Mesaj","🔗 Link","📧 E-posta","⚖️ Haklar","🧬 Paketler","🛡 Kalkan"],tag1:"Dolandırıcılık grameri analizörü: aciliyet, gizlilik, yem, sahte otorite, OTP toplama, kamufle link, kanal değiştirme, panik stili — mesajın kendi dilinde.",ph1:"SMS / WhatsApp / e-posta yapıştırın…",an:"Analiz et",lp:"Paket yükle",cp:"Raporu kopyala",tag2:"Link forenziği: homoglif çözme (Kiril/Yunan), gerçek markalara karşı typosquatting, punycode xn--, kötü TLD'ler, ham IP, kısaltıcı, port.",ph2:"https://…",chk:"Linki incele",tag3:"E-posta header forenziği: TÜM header'ları yapıştırın. Authentication-Results'tan SPF/DKIM/DMARC okur, From vs Return-Path vs Reply-To çaprazlar.",ph3:"Authentication-Results: …\nFrom: …\nReturn-Path: …",chk2:"Forenzik",tag4:"Veri hakları motoru: veri sorumlusuna uygulanan kanuna göre resmî talep üretir; yasal süre ve gönderime hazır mektup.",l1:"Veri sorumlusunun yargı bölgesi",l2:"Talep türü",l3:"Mektup dili",gen:"Mektup üret",tag5:"Pack Studio: topluluk kural paketleri kurun, doğrulayın ve SHA-256 (WebCrypto) ile imzalayın. Paketi VE parmak izini ses/Bluetooth ile paylaşın; alıcı ikisinin eşleştiğini doğrular.",sign:"Doğrula + imzala",exp:".json dışa aktar",imp:"İçe aktarılan paketi doğrula",sh1:"🛡 Kalkan Skorun",pr:"Aile protokolünü yazdır",lv:["DÜŞÜK RİSK","ORTA RİSK","YÜKSEK RİSK","KRİTİK — DOLANDIRICILIK DESENİ"],adv:"Şimdi ne yapmalı",adv1:"İkinci kanaldan doğrulayın: kartınızdaki resmî numarayı arayın, mesajdakini asla.",adv2:"OTP, CVV, şifre paylaşmayın: hiçbir gerçek banka veya burs bunları mesajla istemez.",adv3:"Resmî adresi kendiniz yazın; uyarı ve ödül linklerine dokunmayın.",adv4:"Harekete geçmeden bankanıza veya aile grubunuza iletin. Şüphe protokoldür.",f:{urg:"Aciliyet baskısı: düşünmeden hareket etmen için sahte süreler.",sec:"Gizlilik isteği: gerçek kurumlar bir işlemi saklamanı istemez.",bait:"İyi görünen yem: durduk yere ödül, burs, bonus klasik olta.",auth:"Otorite taklidi: şüpheni dondurmak için banka/vergi/polis adları.",secret:"Sır toplama: OTP/CVV/şifre isteği = devam eden hırsızlık.",link:"Şüpheli link: resmî site yerine kısaltıcı, ham IP veya benzer alan adı.",chan:"Kanal değiştirme: resmî uygulamalar dışında özel numaraya yönlendirme.",sty:"Alarm stili: panik için büyük harf, ünlem ve siren emojileri."}},
-ur:{zk:"زیرو نالج · آف لائن",tabs:["🎣 پیام","🔗 لنک","📧 ای میل","⚖️ حقوق","🧬 پیکس","🛡 ڈھال"],tag1:"دھوکے کی گرامر کا تجزیہ: جلدبازی، راز، چارہ، جعلی اتھارٹی، OTP کی کٹائی، چھپے لنکس، چینل بدلنا، پانی اسٹائل — پیام کی اپنی زبان میں۔",ph1:"SMS / واٹس ایپ / ای میل پیسٹ کریں…",an:"جانچیں",lp:"رول پیک لوڈ کریں",cp:"رپورٹ کاپی",tag2:"لنک forensics: homoglyph ڈی کوڈ (سیریلک/یونانی)، اصل برانڈز کے خلاف typosquatting، punycode xn--، خراب TLDs، خام IPs، شارٹنرز، پورٹس۔",ph2:"https://…",chk:"لنک جانچیں",tag3:"ای میل ہیڈر forensics: مکمل ہیڈرز پیسٹ کریں۔ Authentication-Results سے SPF/DKIM/DMARC پڑھتا ہے اور From vs Return-Path vs Reply-To ملاتا ہے۔",ph3:"Authentication-Results: …\nFrom: …\nReturn-Path: …",chk2:"Forensics",tag4:"حقوق انجن: ڈیٹا ہولڈر پر لاگو قانون کے تحت رسمی درخواست بناتا ہے، قانونی مدت اور تیار خط کے ساتھ۔",l1:"ڈیٹا ہولڈر کا علاقہ اختیار",l2:"درخواست کی قسم",l3:"خط کی زبان",gen:"خط بنائیں",tag5:"Pack Studio: کمیونٹی رول پیکس بنائیں، جانچیں اور SHA-256 (WebCrypto) سے دستخط کریں۔ پیک اور اس کا fingerprint آواز/بلوٹوتھ سے شیئر کریں؛ وصول کنندہ دونوں کا میلان جانچے۔",sign:"جانچ + دستخط",exp:".json ایکسپورٹ",imp:"امپورٹ شدہ پیک جانچیں",sh1:"🛡 آپ کا شیلڈ اسکور",pr:"فیملی پروٹوکول پرنٹ کریں",lv:["کم خطرہ","درمیانہ خطرہ","زیادہ خطرہ","انتہائی — دھوکے کا پیٹرن"],adv:"اب کیا کریں",adv1:"دوسرے چینل سے تصدیق: کارڈ والے سرکاری نمبر پر کال کریں، پیام والے پر ہرگز نہیں۔",adv2:"OTP، CVV، پاس ورڈ کبھی نہ بتائیں: کوئی اصل بینک یا بورسیہ پیام پر نہیں مانگتا۔",adv3:"سرکاری پتہ خود ٹائپ کریں؛ انتباہ یا انعام کے لنکس پر ٹیپ نہ کریں۔",adv4:"عمل سے پہلے بینک یا گھر والوں کو فارورڈ کریں۔ شک ہی پروٹوکول ہے۔",f:{urg:"جلدبازی کا دباؤ: سوچنے سے پہلے عمل کرانے کے لیے جعلی ڈیڈ لائن۔",sec:"راز کی درخواست: کوئی اصل ادارہ عمل چھپانے کو نہیں کہتا۔",bait:"بہت اچھا چارہ: اچانک انعام، بورسیہ یا بونس کلاسیکی کانٹا۔",auth:"اتھارٹی کی نقل: شک جمادینے کے لیے بینک/مالیات/پولیس کے نام۔",secret:"رازوں کی کٹائی: OTP/CVV/پاس ورڈ مانگنا = جاری چوری۔",link:"مشکوک لنک: سرکاری سائٹ کے بجائے شارٹنر، خام IP یا مشابہ ڈومین۔",chan:"چینل بدلنا: سرکاری ایپس کے باہر نجی نمبر پر زور۔",sty:"الارم اسٹائل: گھبراہٹ کے لیے کیپس، تعجب اور سائرن ایموجی۔"}},
-fa:{zk:"دانش-صفر · آفلاین",tabs:["🎣 پیام","🔗 لینک","📧 ایمیل","⚖️ حقوق","🧬 بسته‌ها","🛡 سپر"],tag1:"تحلیل‌گر گرامر کلاهبرداری: عجله، راز، طعمه، مرجع جعلی، برداشت OTP، لینک‌های استتارشده، تغییر کانال، سبک وحشت — به زبان خود پیام.",ph1:"SMS / واتس‌اپ / ایمیل بچسبانید…",an:"تحلیل",lp:"بارگذاری بسته",cp:"کاپی گزارش",tag2:"فارنزیک لینک: رمزگشایی homoglyph (سیریلیک/یونانی)، typosquatting در برابر برندهای واقعی، punycode xn--، TLDهای سوء، IP خام، کوتاه‌کننده‌ها، پورت‌ها.",ph2:"https://…",chk:"کالبدشکافی لینک",tag3:"فارنزیک هدر ایمیل: همه هدرها را بچسبانید. SPF/DKIM/DMARC را از Authentication-Results می‌خواند و From vs Return-Path vs Reply-To را تطبیق می‌دهد.",ph3:"Authentication-Results: …\nFrom: …\nReturn-Path: …",chk2:"فارنزیک",tag4:"موتور حقوق: درخواست رسمی تحت قانونِ حاکم بر دارنده داده می‌سازد، با مهلت قانونی و نامه آماده ارسال.",l1:"حوزه قضایی دارنده داده",l2:"نوع درخواست",l3:"زبان نامه",gen:"ساخت نامه",tag5:"Pack Studio: بسته قوانین انجمنی بسازید، اعتبارسنجی کنید و با SHA-256 (WebCrypto) امضا کنید. بسته و اثرانگشت را با صدا/بلوتوث به اشتراک بگذارید؛ گیرنده تطابق هر دو را می‌سنجد.",sign:"اعتبارسنجی + امضا",exp:"خروجی .json",imp:"سنجش بسته واردشده",sh1:"🛡 امتیاز سپر شما",pr:"چاپ پروتکل خانوادگی",lv:["خطر کم","خطر متوسط","خطر زیاد","بحرانی — الگوی کلاهبرداری"],adv:"حالا چه کنیم",adv1:"از کانال دوم تأیید کنید: با شماره رسمی روی کارت تماس بگیرید، نه شماره پیام.",adv2:"هرگز OTP، CVV یا رمز ندهید: هیچ بانک یا بورسیه واقعی با پیام نمی‌خواهد.",adv3:"نشانی رسمی را خود تایپ کنید؛ روی لینک هشدارها و جوایز نزنید.",adv4:"پیش از اقدام برای بانک یا گروه فامیل بفرستید. شک، پروتکل است.",f:{urg:"فشار عجله: مهلت جعلی تا پیش از فکر کردن عمل کنی.",sec:"درخواست راز: هیچ نهاد واقعی پنهان‌کاری نمی‌خواهد.",bait:"طعمه بیش‌ازحد خوب: جایزه، بورسیه یا پاداش ناگهانی قلاب کلاسیک.",auth:"جعل مرجع: نام بانک/مالیات/پولیس برای جمود شک.",secret:"برداشت راز: درخواست OTP/CVV/رمز = دزدی در جریان.",link:"لینک مشکوک: کوتاه‌کننده، IP خام یا دامنه مشابه به‌جای سایت رسمی.",chan:"تغییر کانال: هل دادن به تماس/پیام به شماره خصوصی.",sty:"سبک آلارم: حروف بزرگ، تعجب و ایموجی آژیر برای وحشت."}}};
-let L=localStorage.getItem("st_lang")||"en";const T=k=>(UI[L]&&UI[L][k])||UI.en[k];
-/* ---------- stats ---------- */
-let ST=JSON.parse(localStorage.getItem("st_stats")||'{"msg":0,"crit":0,"link":0,"mail":0,"rights":0,"packs":0}');
-const saveST=()=>localStorage.setItem("st_stats",JSON.stringify(ST));
-/* ---------- M1: message engine ---------- */
-let EXTRA=[];
-const CORE=[
-{cat:"urg",w:20,rx:"(today only|right now|immediately|final notice|last warning|urgent|act now|within 24|hours left|expires today|hoy mismo|último aviso|de inmediato|urgente|son uyarı|son şans|acilen|فوری|آج ہی|آخری انتباہ|همین امروز|آخرین هشدار)"},
-{cat:"sec",w:15,rx:"(don'?t tell|do not tell|keep it secret|no le digas|no cuentes|mantenlo en secreto|kimseye söyleme|gizli tut|کسی کو مت بتائیں|خفیہ رکھیں|به کسی نگویید|مخفیانه)"},
-{cat:"bait",w:15,rx:"(you won|prize|winner|lottery|cash reward|free money|bonus approved|scholarship approved|premio|ganador|lotería|beca aprobada|ödül|kazandınız|burs onay|انعام|بورسیه تایید|جایزه|برنده شد)"},
-{cat:"auth",w:10,rx:"(your bank|the bank|government|tax office|afip|sat |sunat|dian|police|court|su banco|el banco|gobierno|impuestos|policía|juzgado|bankanız|devlet|vergi dairesi|emniyet|بینک|حکومت|مالیات|پولیس|عدالت|بانک شما|دولت|دادگاه)"},
-{cat:"secret",w:25,rx:"(otp|one[- ]time (code|password)|verification code|security code|código de verificación|código de seguridad|cvv|your password|doğrulama kodu|güvenlik kodu|şifrenizi|تصدیقی کوڈ|سیکیورٹی کوڈ|کد تایید|کد امنیتی|گذرواژه)"},
-{cat:"link",w:20,rx:"(https?:\\/\\/((\\d{1,3}\\.){3}\\d{1,3}|[a-z0-9-]*\\.(bit\\.ly|tinyurl\\.com|cut\\.t|rb\\.gy|tk|ml|ga|cf|gq)|[a-z0-9-]*(faceb00k|facbook|paypa1|whatsaap|g0ogle|amaz0n|verify-now)[a-z0-9.-]*))"},
-{cat:"chan",w:10,rx:"(call me at|call this number|whatsapp me|text me at|llame al|escríbeme al|beni ara|bu numarayı ara|اس نمبر پر کال|کال کریں|تماس بگیرید|\\+\\d{2,3}[ -]?\\d{3,}[ -]?\\d{4,})"},
-{cat:"sty",w:0,rx:"__STYLE__"}];
-const LV_C=["#34d399","#fbbf24","#fb923c","#f87171"];
-function styleFlags(t){const f=[];const letters=t.replace(/[^A-Za-zÀ-ÿ\u0600-\u06FF\u0400-\u04FF]/g,"");const caps=(t.match(/[A-ZÁÉÍÓÚÜÑ]/g)||[]).length;
-if(letters.length>40&&caps/letters.length>0.5)f.push({cat:"sty",w:6,m:"ALL-CAPS >50%"});if((t.match(/!/g)||[]).length>=3)f.push({cat:"sty",w:5,m:"!!! x"+(t.match(/!/g)||[]).length});if((t.match(/[🚨⚠️🎁💰❗🔥]/gu)||[]).length>=2)f.push({cat:"sty",w:5,m:"alarm emojis"});return f;}
-function analyze(){const t=document.getElementById("txt").value;if(!t.trim())return;const d=UI[L]||UI.en;const hits=[];
-for(const r of CORE.concat(EXTRA)){if(r.rx==="__STYLE__"){styleFlags(t).forEach(s=>hits.push(s));continue;}const m=t.match(new RegExp(r.rx,"gi"));if(m)hits.push({cat:r.cat,w:r.w,m:m.slice(0,3).join(" | ").slice(0,80)});}
-const score=Math.min(100,hits.reduce((a,h)=>a+h.w,0));const lv=score<20?0:score<45?1:score<70?2:3;
-ST.msg++;if(lv===3)ST.crit++;saveST();
-let h='<div class="score"><div class="dial" style="background:'+LV_C[lv]+'">'+score+'</div><div><b style="color:'+LV_C[lv]+'">'+d.lv[lv]+'</b><div class="mut">'+hits.length+' flags</div></div></div>';
-hits.forEach(x=>{h+='<div class="flag" style="border-inline-start-color:'+LV_C[x.w>=20?3:x.w>=10?2:1]+'"><b>'+({urg:"⏳",sec:"🤫",bait:"🎁",auth:"🏛",secret:"🔑",link:"🔗",chan:"📞",sty:"🚨"}[x.cat]||"•")+" "+(d.f[x.cat]||x.cat)+'</b><code>'+x.m.replace(/</g,"&lt;")+'</code></div>';});
-h+='<div class="okbox"><b>✅ '+d.adv+'</b><ul style="margin:6px 0 0 18px"><li>'+d.adv1+'</li><li>'+d.adv2+'</li><li>'+d.adv3+'</li><li>'+d.adv4+'</li></ul></div>';
-const o=document.getElementById("outMsg");o.innerHTML=h;o.dataset.rep="SCAMTONGUE v2 · score "+score+"/100 · "+d.lv[lv]+"\n"+hits.map(x=>"["+x.cat+"] "+x.m).join("\n");}
-/* ---------- M2: link forensics ---------- */
-const HOMO={"а":"a","е":"e","о":"o","р":"p","с":"c","у":"y","х":"x","ѕ":"s","і":"i","ο":"o","α":"a","ν":"v","τ":"t"};
-const BRANDS=["google","facebook","paypal","whatsapp","amazon","apple","microsoft","binance","mercadopago","linkedin","instagram"];
-const lev=(a,b)=>{const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){let c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]?1:0));p=c;}return p[n];};
-function linkCheck(){const raw=document.getElementById("url").value.trim();if(!raw)return;const f=[];let u=raw;if(!/^https?:\/\//i.test(u))u="http://"+u;let host="";try{host=new URL(u).hostname;}catch(e){f.push(["❌","Unparseable URL — malformed on purpose?",raw]);}
-if(host){const dec=host.split("").map(c=>HOMO[c]||c).join("");if(dec!==host)f.push(["🎭","Homoglyphs detected — visual decode: "+dec,host]);
-if(/xn--/.test(host))f.push(["🌐","Punycode IDN (xn--) — mixed-script spoofing surface",host]);
-if(/^(\d{1,3}\.){3}\d{1,3}$/.test(host))f.push(["🔢","Raw IP instead of domain",host]);
-const tld=host.split(".").pop();if(["tk","ml","ga","cf","gq","zip","mov","top","xyz","click"].includes(tld))f.push(["🧨","Abusive-TLD family: ."+tld,host]);
-const sld=host.split(".").slice(-2,-1)[0]||"";for(const b of BRANDS){if(sld!==b&&lev(sld,b)<=2&&sld.length>3)f.push(["🐝","Typosquatting distance "+lev(sld,b)+" vs brand '"+b+"'",sld]);}
-if(host.split(".").length>4)f.push(["🧅","Deep subdomain chain ("+host.split(".").length+" labels)",host]);
-if(/:\d+/.test(u))f.push(["🔌","Explicit port in URL",u]);}
-if(/(bit\.ly|tinyurl|cut\.t|rb\.gy|t\.co|goo\.gl)/i.test(u))f.push(["✂️","URL shortener — destination hidden",u]);
-if(!/^https:/i.test(u))f.push(["🔓","No TLS (http://)",u]);
-ST.link++;saveST();
-const sc=Math.min(100,f.length*18);const lv=sc<20?0:sc<45?1:sc<70?2:3;const d=UI[L]||UI.en;
-let h='<div class="score"><div class="dial" style="background:'+LV_C[lv]+'">'+sc+'</div><div><b style="color:'+LV_C[lv]+'">'+d.lv[lv]+'</b><div class="mut">'+f.length+' forensic flags</div></div></div>';
-h+=f.length?f.map(x=>'<div class="flag"><b>'+x[0]+" "+x[1]+'</b><code>'+x[2].replace(/</g,"&lt;")+"</code></div>").join(""):'<div class="okbox">✅ No structural red flags found. Structure is not content: still verify the sender.</div>';
-document.getElementById("outLink").innerHTML=h;}
-/* ---------- M3: header forensics ---------- */
-function mailCheck(){const t=document.getElementById("hdr").value;if(!t.trim())return;const f=[];const ar=(t.match(/Authentication-Results:[^\n]*/i)||[""])[0];
-const g=k=>{const m=ar.match(new RegExp(k+"=(pass|fail|softfail|neutral|none|temperror|permerror)","i"));return m?m[1].toLowerCase():null;};
-const spf=g("spf"),dkim=g("dkim"),dmarc=g("dmarc");
-if(spf&&spf!=="pass")f.push(["📮","SPF = "+spf,"Authentication-Results"]);if(dkim&&dkim!=="pass")f.push(["✍️","DKIM = "+dkim,"Authentication-Results"]);if(dmarc&&dmarc!=="pass")f.push(["🧾","DMARC = "+dmarc,"Authentication-Results"]);
-if(!ar)f.push(["🕳","No Authentication-Results header — unverifiable mail",t.slice(0,60)]);
-const dom=s=>{const m=t.match(new RegExp(s+":\\s*.*?@([a-z0-9.-]+)","i"));return m?m[1].toLowerCase():null;};
-const from=dom("From"),rp=dom("Return-Path"),rt=dom("Reply-To");
-if(from&&rp&&from!==rp)f.push(["🔀","Return-Path domain ≠ From domain",rp+" vs "+from]);
-if(from&&rt&&from!==rt)f.push(["↩️","Reply-To domain ≠ From domain (reply hijack)",rt+" vs "+from]);
-ST.mail++;saveST();const sc=Math.min(100,f.length*25);const lv=sc<20?0:sc<45?1:sc<70?2:3;const d=UI[L]||UI.en;
-let h='<div class="score"><div class="dial" style="background:'+LV_C[lv]+'">'+sc+'</div><div><b style="color:'+LV_C[lv]+'">'+d.lv[lv]+'</b><div class="mut">SPF:'+(spf||"?")+" DKIM:"+(dkim||"?")+" DMARC:"+(dmarc||"?")+"</div></div></div>";
-h+=f.length?f.map(x=>'<div class="flag"><b>'+x[0]+" "+x[1]+'</b><code>'+x[2].replace(/</g,"&lt;")+"</code></div>").join(""):'<div class="okbox">✅ SPF/DKIM/DMARC pass and domains align. Authentic-looking ≠ safe content: run the message through Module 1 too.</div>';
-document.getElementById("outMail").innerHTML=h;}
-/* ---------- M4: rights engine ---------- */
-const LAW={GDPR:{name:"GDPR (EU 2016/679)",win:"1 month (art. 12)",art:{access:"art. 15",erase:"art. 17",port:"art. 20",obj:"art. 21"}},UKGDPR:{name:"UK GDPR / DPA 2018",win:"1 month",art:{access:"art. 15",erase:"art. 17",port:"art. 20",obj:"art. 21"}},KVKK:{name:"KVKK (Law 6698, Türkiye)",win:"30 days (art. 13)",art:{access:"art. 11",erase:"art. 7",port:"art. 11",obj:"art. 11"}},DPDP:{name:"DPDP Act 2023 (India)",win:"30 days (rules; verify current)",art:{access:"s. 11",erase:"s. 10",port:"s. 11",obj:"s. 10"}},PIPL:{name:"PIPL (China)",win:"15 business days (verify current)",art:{access:"art. 45",erase:"art. 47",port:"art. 45",obj:"art. 44"}},AR:{name:"Ley 25.326 (Argentina)",win:"10 business days (AAIP)",art:{access:"art. 14",erase:"art. 16",port:"art. 14",obj:"art. 16"}},PK:{name:"PDPA draft (Pakistan) — use contract + constitution art. 14",win:"no enacted SLA yet",art:{access:"—",erase:"—",port:"—",obj:"—"}}};
-function rightsGen(){const law=LAW[document.getElementById("rLaw").value],ty=document.getElementById("rType").value,lg=document.getElementById("rLang").value;
-const verb={access:["request ACCESS to and a copy of","solicito ACCESO y copia de"],erase:["request ERASURE of","solicito la SUPRESIÓN de"],port:["request PORTABILITY (machine-readable export) of","solicito la PORTABILIDAD (exportación estructurada) de"],obj:["OBJECT to further processing of","me OPONGO al tratamiento de"]}[ty];
-const letter=lg==="es"?
-"Fecha: [hoy]\nPara: [Empresa / Responsable de datos]\nAsunto: Solicitud formal — "+verb[1]+" mis datos personales ("+law.name+")\n\nIdentificación: [nombre completo, DNI/pasaporte, email de cuenta].\nBajo "+law.name+" ("+(law.art[ty]||"—")+"), "+verb[1]+" todos los datos personales que su organización trata sobre mí, incluyendo backups y procesadores terceros.\nPlazo legal aplicable: "+law.win+".\nFormato requerido: "+(ty==="port"?"estructurado, de uso común y lectura mecánica":"respuesta escrita por este mismo medio")+".\nSin perjuicio de mi derecho a reclamar ante la autoridad de control competente.\n\n[Firma]",
-"Date: [today]\nTo: [Company / Data controller]\nSubject: Formal request — "+verb[0]+" my personal data ("+law.name+")\n\nIdentification: [full name, ID/passport, account email].\nUnder "+law.name+" ("+(law.art[ty]||"—")+"), I "+verb[0]+" all personal data your organisation processes about me, including backups and third-party processors.\nApplicable statutory window: "+law.win+".\nRequired format: "+(ty==="port"?"structured, commonly used, machine-readable":"written reply via this same channel")+".\nWithout prejudice to my right to lodge a complaint with the competent supervisory authority.\n\n[Signature]";
-ST.rights++;saveST();
-document.getElementById("outRights").innerHTML='<div class="okbox">⚖️ <b>'+law.name+'</b> · window: '+law.win+' · basis: '+(law.art[ty]||"contract/constitutional route")+'</div><pre id="letter">'+letter.replace(/</g,"&lt;")+"</pre>";}
-/* ---------- M5: pack studio + SHA-256 ---------- */
-async function fp(json){const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(json));return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");}
-async function signPack(){const raw=document.getElementById("packJson").value;let j;try{j=JSON.parse(raw);}catch(e){document.getElementById("outPack").innerHTML='<div class="flag"><b>❌ Invalid JSON</b></div>';return;}
-if(!Array.isArray(j.rules)||!j.rules.every(r=>r.cat&&typeof r.w==="number"&&r.rx)){document.getElementById("outPack").innerHTML='<div class="flag"><b>❌ Schema error</b><code>rules[] needs {cat, w:number, rx}</code></div>';return;}
-const norm=JSON.stringify(j);const h=await fp(norm);ST.packs++;saveST();
-document.getElementById("outPack").innerHTML='<div class="okbox">✅ Valid pack · '+j.rules.length+' rules · lang: '+(j.lang||"?")+'</div><div class="flag" style="border-inline-start-color:#34d399"><b>🔐 SHA-256 fingerprint</b><code>'+h+'</code>Share the pack AND read this fingerprint aloud / via second channel. Receivers must verify equality.</div>';
-window._lastPack=norm;window._lastFP=h;}
-function expPack(){if(!window._lastPack)return;const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([window._lastPack],{type:"application/json"}));a.download="scamtongue-pack.json";a.click();}
-async function verPack(f){const rd=new FileReader();rd.onload=async()=>{const h=await fp(rd.result);let ok=false;try{const j=JSON.parse(rd.result);if(Array.isArray(j.rules)){EXTRA=EXTRA.concat(j.rules);ok=true;}}catch(e){}
-document.getElementById("outPack").innerHTML='<div class="'+(ok?"okbox":"flag")+'"><b>'+(ok?"✅ Pack loaded into analyzer":"❌ Invalid pack")+'</b><code>SHA-256: '+h+"</code>"+(window._lastFP?(h===window._lastFP?"Fingerprint MATCHES your studio copy.":"⚠️ Fingerprint DIFFERS from your studio copy — do not trust until verified out-of-band."):"Compare against the sender's spoken/second-channel fingerprint.")+"</div>";};rd.readAsText(f);}
-/* ---------- M6: shield ---------- */
-function shield(){const sc=Math.min(100,ST.msg*4+ST.crit*6+ST.link*5+ST.mail*6+ST.rights*8+ST.packs*10);
-document.getElementById("outShield").innerHTML='<div class="score"><div class="dial" style="background:'+LV_C[sc<20?0:sc<45?1:sc<70?2:3]+'">'+sc+'</div><div><b>Community immunity grows with use</b><div class="mut">'+ST.msg+" msgs · "+ST.crit+" scams caught · "+ST.link+" links · "+ST.mail+" headers · "+ST.rights+" rights letters · "+ST.packs+" packs signed</div></div></div><div class=\"bar\"><i style=\"width:"+sc+"%\"></i></div><p class=\"mut\">All counters live ONLY in this device's localStorage. Zero-knowledge: nothing is transmitted, ever.</p>";}
-/* ---------- boot ---------- */
-function apply(){const d=UI[L]||UI.en;document.documentElement.lang=L;document.documentElement.dir=(L==="ur"||L==="fa")?"rtl":"ltr";
-document.querySelectorAll("[data-k]").forEach(e=>e.textContent=T(e.dataset.k));
-document.querySelectorAll("[data-kph]").forEach(e=>e.placeholder=T(e.dataset.kph));
-document.getElementById("lang").value=L;
-document.getElementById("tabs").innerHTML=d.tabs.map((t,i)=>'<button data-m="'+["m-msg","m-link","m-mail","m-rights","m-pack","m-shield"][i]+'" class="'+(i===0?"on":"")+'">'+t+"</button>").join("");}
-document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;document.querySelectorAll("nav button").forEach(x=>x.classList.remove("on"));b.classList.add("on");document.querySelectorAll("main section").forEach(s=>s.classList.remove("on"));document.getElementById(b.dataset.m).classList.add("on");if(b.dataset.m==="m-shield")shield();});
-document.getElementById("lang").addEventListener("change",e=>{L=e.target.value;localStorage.setItem("st_lang",L);apply();});
-document.getElementById("goMsg").addEventListener("click",analyze);
-document.getElementById("cpMsg").addEventListener("click",()=>{const r=document.getElementById("outMsg").dataset.rep;if(r&&navigator.clipboard)navigator.clipboard.writeText(r);});
-document.getElementById("goLink").addEventListener("click",linkCheck);
-document.getElementById("goMail").addEventListener("click",mailCheck);
-document.getElementById("goRights").addEventListener("click",rightsGen);
-document.getElementById("cpRights").addEventListener("click",()=>{const l=document.getElementById("letter");if(l&&navigator.clipboard)navigator.clipboard.writeText(l.textContent);});
-document.getElementById("goSign").addEventListener("click",signPack);
-document.getElementById("goExp").addEventListener("click",expPack);
-document.getElementById("packV").addEventListener("change",e=>{if(e.target.files[0])verPack(e.target.files[0]);});
-document.getElementById("pack").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const j=JSON.parse(rd.result);EXTRA=EXTRA.concat(j.rules||[]);alert("+"+(j.rules||[]).length+" rules loaded");analyze();}catch(err){alert("Invalid pack");}};rd.readAsText(f);});
-document.getElementById("goPrint").addEventListener("click",()=>window.print());
-apply();
-</script>
+<footer>MIT · SCAMTONGUE v2.1 Immunity Suite · UNGM #1320651 · rule-packs & translations by the Kabul study circle (Dari) and Pakistan community (Urdu) · github.com/lucas91-ssg/scamtongue</footer>
+<script src="app.js"></script>
 </body>
 </html>
