@@ -3,108 +3,189 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SCAMTONGUE v2.1 — Immunity Suite · Attack Lab · Zero-Knowledge</title>
-<meta name="description" content="Eight-engine offline cyber-defense suite with proven-attack lab, ethical-hacker drills, email/link forensics, data-rights letters and SHA-256 signed community rule-packs. Zero-knowledge by design.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23111827'/><text x='50' y='70' font-size='56' text-anchor='middle'>🛡</text></svg>">
+<title>SCAMTONGUE v3 — Immunity Suite · Holo-UI · Zero-Knowledge</title>
+<meta name="description" content="Nine-section offline cyber-defense suite: scam grammar, link & email forensics, data-rights letters, SHA-256 signed rule-packs, proven-attack lab and ethical-hacker drills. Zero-knowledge by design.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b1020'/><text x='50' y='70' font-size='56' text-anchor='middle'>🛡</text></svg>">
 <style>
-:root{--bg:#0b1020;--card:#131a2e;--line:#26304a;--ink:#e8ecf8;--mut:#93a0bd;--ok:#34d399;--warn:#fbbf24;--hi:#fb923c;--crit:#f87171;--teal:#22d3ee}
-*{box-sizing:border-box;margin:0;padding:0}body{background:radial-gradient(900px 420px at 85% -10%,rgba(34,211,238,.09),transparent),radial-gradient(700px 380px at -10% 40%,rgba(99,102,241,.08),transparent),var(--bg);color:var(--ink);font-family:system-ui,'Noto Naskh Arabic','Noto Sans Arabic',sans-serif;line-height:1.6;padding:14px 12px 70px}
+:root{--bg:#070b16;--card:rgba(17,24,44,.72);--line:rgba(34,211,238,.2);--ink:#eaf0ff;--mut:#8fa0c2;--teal:#22d3ee;--vio:#6366f1;--ok:#34d399;--warn:#fbbf24;--hi:#fb923c;--crit:#f87171}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,'Noto Naskh Arabic','Noto Sans Arabic',sans-serif;line-height:1.65;overflow-x:hidden}
 html[dir="rtl"] body{font-family:'Noto Naskh Arabic',system-ui,sans-serif}
-header{max-width:860px;margin:0 auto 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-h1{font-size:20px;animation:glow 3s ease-in-out infinite}h1 b{color:var(--teal)}
-@keyframes glow{0%,100%{text-shadow:0 0 8px rgba(34,211,238,.25)}50%{text-shadow:0 0 22px rgba(34,211,238,.6)}}
-.zk{font-size:10px;font-weight:800;color:var(--ok);border:1px solid rgba(52,211,153,.4);background:rgba(52,211,153,.08);border-radius:999px;padding:4px 9px}
-select,input,textarea{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13.5px;width:100%}
-header select{margin-inline-start:auto;width:auto}
-nav{max-width:860px;margin:0 auto 12px;display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
-nav button{flex:none;background:var(--card);color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:800;cursor:pointer}
-nav button.on{color:#041018;background:linear-gradient(135deg,#22d3ee,#6366f1);border-color:transparent;box-shadow:0 0 18px rgba(34,211,238,.35)}
-main{max-width:860px;margin:0 auto}
-section{display:none}section.on{display:block;animation:fadein .3s ease}
-@keyframes fadein{from{opacity:.2;transform:translateY(6px)}to{opacity:1}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;position:relative;overflow:hidden}
-.card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#22d3ee,transparent);opacity:.7}
-textarea{min-height:100px;resize:vertical;font-family:ui-monospace,monospace;font-size:12.5px}
-.row{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
-button.act,.lbl{flex:1;min-width:120px;background:linear-gradient(135deg,#22d3ee,#6366f1);color:#041018;border:0;border-radius:12px;padding:12px;font-weight:800;font-size:13px;cursor:pointer}
-button.gh,.lbl.gh{background:var(--card);color:var(--teal);border:1.5px solid rgba(34,211,238,.4)}
-button.warn{background:linear-gradient(135deg,#fb923c,#f87171);color:#1a0505}
-.lbl{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+body.lock{overflow:hidden}
+/* ===== FX: holodeck floor + glows ===== */
+.fx i{position:fixed;pointer-events:none;z-index:0}
+.fx .floor{inset:auto -20% -46% -20%;height:78%;background:repeating-linear-gradient(90deg,rgba(34,211,238,.16) 0 1px,transparent 1px 64px),repeating-linear-gradient(0deg,rgba(99,102,241,.16) 0 1px,transparent 1px 64px);transform:perspective(620px) rotateX(61deg);transform-origin:top;animation:floor 5.5s linear infinite;-webkit-mask-image:linear-gradient(rgba(0,0,0,.5),transparent 72%);mask-image:linear-gradient(rgba(0,0,0,.5),transparent 72%)}
+@keyframes floor{to{background-position:0 64px,0 64px}}
+.fx .g1{inset:-10% 40% 60% -10%;background:radial-gradient(closest-side,rgba(34,211,238,.14),transparent);animation:drift 11s ease-in-out infinite alternate}
+.fx .g2{inset:50% -10% -10% 40%;background:radial-gradient(closest-side,rgba(99,102,241,.14),transparent);animation:drift 13s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate3d(-6%,4%,0) scale(1.15)}}
+/* ===== Header ===== */
+header{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:10px;padding:11px 14px;background:rgba(7,11,22,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+#burger{width:42px;height:42px;flex:none;border:1px solid var(--line);border-radius:12px;background:linear-gradient(160deg,rgba(34,211,238,.12),rgba(99,102,241,.10));display:flex;flex-direction:column;justify-content:center;gap:5px;align-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(2,6,17,.5),inset 0 1px 0 rgba(255,255,255,.12);transition:.25s}
+#burger span{display:block;width:19px;height:2px;border-radius:2px;background:var(--teal);box-shadow:0 0 8px rgba(34,211,238,.7);transition:.3s}
+#burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}#burger.open span:nth-child(2){opacity:0}#burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+h1{font-size:18px;letter-spacing:.4px;white-space:nowrap}h1 b{color:var(--teal);text-shadow:0 0 16px rgba(34,211,238,.65)}h1 .mut{font-size:10px;letter-spacing:1.6px}
+.zk{display:none;font-size:9.5px;font-weight:800;color:var(--ok);border:1px solid rgba(52,211,153,.45);background:rgba(52,211,153,.1);border-radius:999px;padding:4px 9px;box-shadow:0 0 14px rgba(52,211,153,.2)}
+@media(min-width:640px){.zk{display:inline-block}}
+header select{margin-inline-start:auto;width:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:11px;padding:8px 10px;font-size:12.5px}
+/* ===== Drawer ===== */
+#scrim{position:fixed;inset:0;background:rgba(3,6,14,.62);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.3s;z-index:70}
+#scrim.show{opacity:1;pointer-events:auto}
+#drawer{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(302px,86vw);z-index:80;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(14,21,40,.98),rgba(7,11,22,.98));border-inline-end:1px solid var(--line);box-shadow:30px 0 70px rgba(2,6,17,.75);transform:translateX(-108%);transition:transform .38s cubic-bezier(.2,.9,.25,1);overflow-y:auto}
+html[dir="rtl"] #drawer{transform:translateX(108%)}
+#drawer.open{transform:none!important}
+.dhead{padding:16px 16px 10px;font-weight:900;font-size:16px;letter-spacing:.4px;border-bottom:1px solid var(--line)}
+.dhead b{color:var(--teal)}.dhead span{font-size:9.5px;color:var(--mut);letter-spacing:1.6px}
+#dnav{padding:10px 10px 4px}
+#dnav button{display:flex;align-items:center;gap:11px;width:100%;border:0;background:none;color:var(--mut);font-size:13.5px;font-weight:700;padding:11px 12px;border-radius:12px;cursor:pointer;text-align:start;transition:.2s;position:relative}
+#dnav button i{font-style:normal;font-size:17px;width:24px;text-align:center;filter:drop-shadow(0 0 6px rgba(34,211,238,.4))}
+#dnav button:hover{color:var(--ink);background:rgba(34,211,238,.07);transform:translateX(3px)}
+html[dir="rtl"] #dnav button:hover{transform:translateX(-3px)}
+#dnav button.on{color:var(--ink);background:linear-gradient(90deg,rgba(34,211,238,.16),transparent);box-shadow:inset 2px 0 0 var(--teal)}
+html[dir="rtl"] #dnav button.on{box-shadow:inset -2px 0 0 var(--teal)}
+.dgroup{padding:14px 18px 6px;font-size:9.5px;font-weight:900;letter-spacing:2px;color:var(--mut)}
+.dfns{padding:0 10px}
+.dfn{display:flex;align-items:center;gap:10px;width:100%;border:1px solid transparent;background:rgba(255,255,255,.03);color:var(--ink);font-size:12.5px;font-weight:700;padding:10px 12px;border-radius:12px;margin-bottom:6px;cursor:pointer;text-align:start}
+.dfn:hover{border-color:var(--line);background:rgba(34,211,238,.08)}
+.dfoot{margin-top:auto;padding:16px;font-size:10.5px;color:var(--mut);border-top:1px solid var(--line)}
+.dfoot a{color:var(--teal)}
 input[type=file]{display:none}
-.out{font-size:13.5px}
+/* ===== Main / panels 3D ===== */
+main{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:18px 13px 80px}
+section{display:none}section.on{display:block;animation:rise .4s cubic-bezier(.2,.9,.3,1)}
+@keyframes rise{from{opacity:0;transform:perspective(900px) translateY(16px) rotateX(4deg)}to{opacity:1;transform:none}}
+.panel{position:relative;border-radius:22px;background:linear-gradient(160deg,rgba(20,28,52,.88),rgba(10,15,30,.82));border:1px solid var(--line);box-shadow:0 34px 70px rgba(2,6,17,.65),inset 0 1px 0 rgba(255,255,255,.09);backdrop-filter:blur(14px);padding:18px 15px;margin-bottom:14px;transform-style:preserve-3d}
+.panel::before,.panel::after{content:"";position:absolute;width:20px;height:20px;border:2px solid rgba(34,211,238,.55);pointer-events:none}
+.panel::before{top:-2px;inset-inline-start:-2px;border-bottom:0;border-inline-end:0;border-radius:22px 0 0 0}
+.panel::after{bottom:-2px;inset-inline-end:-2px;border-top:0;border-inline-start:0;border-radius:0 0 22px 0}
+.phead{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.pnum{font:900 11px/1 ui-monospace,monospace;color:#041018;background:linear-gradient(135deg,var(--teal),var(--vio));padding:7px 9px;border-radius:9px;box-shadow:0 8px 20px rgba(34,211,238,.4),inset 0 1px 0 rgba(255,255,255,.5)}
+.phead h2{font-size:19px;letter-spacing:-.3px;text-shadow:0 2px 14px rgba(34,211,238,.25)}
+.psub{color:var(--mut);font-size:12.5px;margin-bottom:12px}
+textarea,input[type=text],select{width:100%;background:rgba(8,12,26,.8);color:var(--ink);border:1px solid var(--line);border-radius:13px;padding:11px;font-size:13px;box-shadow:inset 0 2px 10px rgba(2,6,17,.5)}
+textarea{min-height:104px;resize:vertical;font-family:ui-monospace,monospace;font-size:12.5px}
+textarea:focus,input:focus,select:focus{outline:none;border-color:rgba(34,211,238,.6);box-shadow:0 0 0 3px rgba(34,211,238,.14),inset 0 2px 10px rgba(2,6,17,.5)}
+label.mut{display:block;font-size:11.5px;margin:10px 0 4px}
+.row{display:flex;gap:8px;margin:12px 0 4px;flex-wrap:wrap}
+button.act,.lbl{flex:1;min-width:120px;border:0;border-radius:13px;padding:13px;font-weight:900;font-size:13px;cursor:pointer;color:#041018;background:linear-gradient(135deg,var(--teal),var(--vio));box-shadow:0 12px 26px rgba(34,211,238,.35),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(0,0,0,.28);transition:transform .12s,box-shadow .2s;position:relative;overflow:hidden}
+button.act::after,.lbl::after{content:"";position:absolute;top:0;bottom:0;width:38%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);transition:left .5s}
+button.act:hover::after,.lbl:hover::after{left:130%}
+button.act:active,.lbl:active{transform:translateY(2px) scale(.99);box-shadow:0 6px 14px rgba(34,211,238,.3)}
+button.gh,.lbl.gh{background:rgba(34,211,238,.06);color:var(--teal);border:1.5px solid rgba(34,211,238,.45);box-shadow:0 6px 16px rgba(2,6,17,.4)}
+button.warn{background:linear-gradient(135deg,var(--hi),var(--crit));color:#1a0505;box-shadow:0 12px 26px rgba(248,113,113,.35),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(0,0,0,.25)}
+.lbl{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.out{font-size:13.5px;margin-top:8px}
 .score{display:flex;align-items:center;gap:14px;margin-bottom:10px}
-.dial{width:66px;height:66px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#041018;flex:none;animation:pop .35s ease}
-@keyframes pop{from{transform:scale(.6)}to{transform:scale(1)}}
-.flag{border:1px solid var(--line);border-inline-start:4px solid var(--warn);border-radius:12px;padding:10px;margin-bottom:8px;background:rgba(255,255,255,.02)}
-.flag b{display:block}.flag code{display:block;color:var(--mut);font-size:11.5px;margin-top:3px;word-break:break-word}
-.okbox{border:1px solid rgba(52,211,153,.35);background:rgba(52,211,153,.07);border-radius:12px;padding:10px;margin-bottom:8px}
-.con{background:#050a12;color:#7cfc9a;font:11.5px/1.55 ui-monospace,monospace;border:1px solid #14304a;border-radius:12px;padding:10px;min-height:140px;max-height:280px;overflow:auto;white-space:pre-wrap}
+.dial{width:70px;height:70px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:900;color:#041018;box-shadow:0 14px 30px rgba(2,6,17,.6),inset 0 2px 0 rgba(255,255,255,.55),inset 0 -4px 8px rgba(0,0,0,.3);animation:pop .4s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.5) rotate(-8deg)}to{transform:scale(1)}}
+.flag{border:1px solid var(--line);border-inline-start:4px solid var(--warn);border-radius:13px;padding:10px 12px;margin-bottom:8px;background:rgba(255,255,255,.025);box-shadow:0 8px 20px rgba(2,6,17,.35)}
+.flag b{display:block;font-size:12.8px}.flag code{display:block;color:var(--mut);font-size:11.3px;margin-top:3px;word-break:break-word}
+.okbox{border:1px solid rgba(52,211,153,.4);background:rgba(52,211,153,.08);border-radius:13px;padding:11px 12px;margin-bottom:8px;box-shadow:0 0 24px rgba(52,211,153,.12)}
+.con{position:relative;background:#04080f;color:#7cfc9a;font:11.5px/1.6 ui-monospace,monospace;border:1px solid #14304a;border-radius:14px;padding:12px;min-height:150px;max-height:300px;overflow:auto;white-space:pre-wrap;text-shadow:0 0 7px rgba(124,252,154,.55);background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}
 .con::after{content:"▊";animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
-.demo{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin-bottom:7px;font-size:12.5px;background:rgba(255,255,255,.02)}
-.demo button{flex:none;min-width:0;flex-basis:auto;padding:8px 12px;font-size:11.5px}
-.demo .nm{flex:1}.demo .tp{color:var(--mut);font-size:10.5px}
-.drill{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
-.drill .q{font-weight:800;margin-bottom:8px}
-.drill button{display:block;width:100%;text-align:start;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin:5px 0;font-size:12.5px;color:var(--ink);cursor:pointer}
-.drill button.ok{border-color:var(--ok);background:rgba(52,211,153,.12)}
-.drill button.bad{border-color:var(--crit);background:rgba(248,113,113,.12)}
-.drill .why{color:var(--mut);font-size:12px;margin-top:6px}
-.proj{display:block;text-decoration:none}
-.proj h4{font-size:14.5px;margin-bottom:4px}.proj p{font-size:12.5px;color:var(--mut)}
-.proj .tg{font-size:10px;font-weight:800;color:var(--ok);letter-spacing:.5px}
-.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-.chip{font-size:10.5px;font-weight:800;color:var(--teal);border:1px solid rgba(34,211,238,.35);background:rgba(34,211,238,.08);border-radius:999px;padding:5px 11px}
-.bar{height:8px;border-radius:99px;background:#1e2740;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#22d3ee,#34d399)}
-pre.letter{background:#0d1424;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:11.5px;overflow-x:auto;white-space:pre-wrap}
+.demo{display:flex;gap:9px;align-items:center;border:1px solid var(--line);border-radius:13px;padding:10px 11px;margin-bottom:8px;font-size:12.5px;background:rgba(255,255,255,.025);transition:.2s}
+.demo:hover{border-color:rgba(34,211,238,.45);transform:translateY(-2px);box-shadow:0 12px 26px rgba(2,6,17,.5)}
+.demo button{flex:none;min-width:0;padding:9px 13px;font-size:11.5px}
+.demo .nm{flex:1}.demo .tp{color:var(--mut);font-size:10.3px;letter-spacing:.6px}
+.drill{border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:11px;background:rgba(255,255,255,.025)}
+.drill .q{font-weight:800;margin-bottom:9px;font-size:13.5px}
+.drill button{display:block;width:100%;text-align:start;background:rgba(8,12,26,.7);border:1px solid var(--line);border-radius:11px;padding:10px 11px;margin:6px 0;font-size:12.5px;color:var(--ink);cursor:pointer;transition:.15s}
+.drill button:hover{border-color:rgba(34,211,238,.5)}
+.drill button.ok{border-color:var(--ok);background:rgba(52,211,153,.14);box-shadow:0 0 18px rgba(52,211,153,.2)}
+.drill button.bad{border-color:var(--crit);background:rgba(248,113,113,.13)}
+.drill .why{color:var(--mut);font-size:12px;margin-top:7px}
+.proj{display:block;text-decoration:none;color:inherit}
+.proj h4{font-size:14.5px;margin:3px 0 5px;color:var(--teal)}
+.proj p{font-size:12.3px;color:var(--mut)}
+.proj .tg{font-size:9.8px;font-weight:900;color:var(--ok);letter-spacing:1.2px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.chip{font-size:10.3px;font-weight:800;color:var(--teal);border:1px solid rgba(34,211,238,.4);background:rgba(34,211,238,.08);border-radius:999px;padding:6px 11px;box-shadow:0 0 14px rgba(34,211,238,.12)}
+.bar{height:9px;border-radius:99px;background:#141c33;overflow:hidden;margin:6px 0 10px;box-shadow:inset 0 2px 6px rgba(2,6,17,.6)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--ok));box-shadow:0 0 14px rgba(52,211,153,.6)}
+pre.letter{background:#0a1020;border:1px solid var(--line);border-radius:12px;padding:11px;font-size:11.5px;overflow-x:auto;white-space:pre-wrap}
 .mut{color:var(--mut);font-size:12px}
-footer{max-width:860px;margin:20px auto 0;color:var(--mut);font-size:11px;text-align:center}
-@media print{header,nav,footer,.noprint{display:none!important}body{background:#fff;color:#000}.card{border:0}}
+footer{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:20px 14px 30px;color:var(--mut);font-size:10.8px;text-align:center;border-top:1px solid var(--line)}
+@media print{header,#drawer,#scrim,footer,.noprint,.fx,#m-shield .card:first-of-type{display:none!important}main>section{display:none!important}#m-shield{display:block!important}body{background:#fff;color:#000}.panel{border:0;box-shadow:none;background:#fff}.panel::before,.panel::after{display:none}}
 </style>
 </head>
 <body>
-<header><h1>🛡 SCAM<b>TONGUE</b> <span class="mut">v2.1 · IMMUNITY SUITE</span></h1><span class="zk" data-k="zk">ZERO-KNOWLEDGE · OFFLINE</span>
-<select id="lang"><option value="en">English</option><option value="es">Español</option><option value="tr">Türkçe</option><option value="ur">اردو</option><option value="fa">دری</option></select></header>
-<nav id="tabs">
-<button data-m="m-msg" class="on" data-k="tb1">🎣 Message</button><button data-m="m-link" data-k="tb2">🔗 Link</button><button data-m="m-mail" data-k="tb3">📧 Email</button><button data-m="m-rights" data-k="tb4">⚖️ Rights</button><button data-m="m-pack" data-k="tb5">🧬 Packs</button><button data-m="m-lab" data-k="tb6">⚔️ Attack Lab</button><button data-m="m-proof" data-k="tb7">🏆 Drills</button><button data-m="m-work" data-k="tb8">🏗 Projects</button>
-</nav>
+<div class="fx"><i class="g1"></i><i class="g2"></i><i class="floor"></i></div>
+<header>
+ <button id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+ <h1>🛡 SCAM<b>TONGUE</b> <span class="mut">v3 · IMMUNITY SUITE</span></h1>
+ <span class="zk" data-k="zk">ZERO-KNOWLEDGE · OFFLINE</span>
+ <select id="lang"><option value="en">English</option><option value="es">Español</option><option value="tr">Türkçe</option><option value="ur">اردو</option><option value="fa">دری</option></select>
+</header>
+<div id="scrim"></div>
+<aside id="drawer">
+ <div class="dhead">🛡 SCAM<b>TONGUE</b> <span>v3 · HOLO-UI</span></div>
+ <nav id="dnav">
+  <button data-m="m-msg" class="on"><i>🎣</i><span data-k="tb1">Message</span></button>
+  <button data-m="m-link"><i>🔗</i><span data-k="tb2">Link</span></button>
+  <button data-m="m-mail"><i>📧</i><span data-k="tb3">Email</span></button>
+  <button data-m="m-rights"><i>⚖️</i><span data-k="tb4">Rights</span></button>
+  <button data-m="m-pack"><i>🧬</i><span data-k="tb5">Packs</span></button>
+  <button data-m="m-lab"><i>⚔️</i><span data-k="tb6">Attack Lab</span></button>
+  <button data-m="m-proof"><i>🏆</i><span data-k="tb7">Drills</span></button>
+  <button data-m="m-work"><i>🏗</i><span data-k="tb8">Projects</span></button>
+  <button data-m="m-shield"><i>🛡</i><span data-k="tb9">Shield</span></button>
+ </nav>
+ <div class="dgroup" data-k="fnT">FUNCTIONS</div>
+ <div class="dfns">
+  <button class="dfn" id="fSuite">⚔️ <span data-k="fn1">Run full attack suite</span></button>
+  <button class="dfn" id="fPrint">🖨 <span data-k="fn2">Print family protocol</span></button>
+  <label class="dfn" for="pack">📦 <span data-k="fn3">Load rule-pack</span></label>
+  <label class="dfn" for="packV">✅ <span data-k="fn4">Verify pack</span></label>
+ </div>
+ <div class="dfoot">MIT · UNGM #1320651 · defensive research only<br><a href="https://github.com/lucas91-ssg/scamtongue" target="_blank" rel="noopener">github.com/lucas91-ssg/scamtongue</a></div>
+</aside>
+<input type="file" id="pack" accept=".json"><input type="file" id="packV" accept=".json">
 <main>
-<section id="m-msg" class="on"><div class="card"><p class="mut" data-k="tag1">Scam grammar analyzer.</p>
+<section id="m-msg" class="on"><div class="panel"><div class="phead"><span class="pnum">01</span><h2 data-k="h1">Scam Grammar Analyzer</h2></div>
+<p class="psub" data-k="tag1">Urgency, secrecy, bait, fake authority, OTP harvesting, disguised links, channel-shift, panic styling — in the message's own language.</p>
 <textarea id="txt" data-kph="ph1" placeholder="Paste SMS / WhatsApp / email…"></textarea>
-<div class="row"><button class="act" id="goMsg" data-k="an">Analyze</button><label class="lbl gh" for="pack">📦 <span data-k="lp">Load rule-pack</span></label><input type="file" id="pack" accept=".json"><button class="gh" id="cpMsg" data-k="cp">Copy report</button></div>
+<div class="row"><button class="act" id="goMsg" data-k="an">Analyze</button><button class="gh" id="cpMsg" data-k="cp">Copy report</button></div>
 <div class="out" id="outMsg"></div></div></section>
-<section id="m-link"><div class="card"><p class="mut" data-k="tag2">Link forensics.</p>
-<input id="url" placeholder="https://…" data-kph="ph2">
+<section id="m-link"><div class="panel"><div class="phead"><span class="pnum">02</span><h2 data-k="h2">Link Forensics</h2></div>
+<p class="psub" data-k="tag2">Homoglyph decode (Cyrillic/Greek), typosquatting vs real brands, punycode xn--, abusive TLDs, raw IPs, shorteners, ports.</p>
+<input type="text" id="url" placeholder="https://…" data-kph="ph2">
 <div class="row"><button class="act" id="goLink" data-k="chk">Dissect link</button></div><div class="out" id="outLink"></div></div></section>
-<section id="m-mail"><div class="card"><p class="mut" data-k="tag3">Email header forensics.</p>
+<section id="m-mail"><div class="panel"><div class="phead"><span class="pnum">03</span><h2 data-k="h3">Email Header Forensics</h2></div>
+<p class="psub" data-k="tag3">Paste FULL headers. Parses SPF/DKIM/DMARC from Authentication-Results and cross-checks From vs Return-Path vs Reply-To.</p>
 <textarea id="hdr" data-kph="ph3" placeholder="Authentication-Results: …&#10;From: …&#10;Return-Path: …"></textarea>
 <div class="row"><button class="act" id="goMail" data-k="chk2">Forensics</button></div><div class="out" id="outMail"></div></div></section>
-<section id="m-rights"><div class="card"><p class="mut" data-k="tag4">Data-rights engine.</p>
+<section id="m-rights"><div class="panel"><div class="phead"><span class="pnum">04</span><h2 data-k="h4">Data-Rights Engine</h2></div>
+<p class="psub" data-k="tag4">Formal request under the applicable law, with statutory window and ready-to-send letter.</p>
 <label class="mut" data-k="l1">Data holder's jurisdiction</label><select id="rLaw"><option value="GDPR">EU/EEA — GDPR</option><option value="UKGDPR">United Kingdom — UK GDPR</option><option value="KVKK">Türkiye — KVKK</option><option value="DPDP">India — DPDP Act</option><option value="PIPL">China — PIPL</option><option value="AR">Argentina — Ley 25.326</option><option value="PK">Pakistan — PDPA (draft)</option></select>
 <label class="mut" data-k="l2">Request type</label><select id="rType"><option value="access">Access / copy of my data</option><option value="erase">Erasure / deletion</option><option value="port">Portability / export</option><option value="obj">Objection / stop processing</option></select>
 <label class="mut" data-k="l3">Letter language</label><select id="rLang"><option value="en">English</option><option value="es">Español</option></select>
 <div class="row"><button class="act" id="goRights" data-k="gen">Generate letter</button><button class="gh" id="cpRights" data-k="cp">Copy</button></div><div class="out" id="outRights"></div></div></section>
-<section id="m-pack"><div class="card"><p class="mut" data-k="tag5">Pack Studio: SHA-256 signed community rule-packs.</p>
+<section id="m-pack"><div class="panel"><div class="phead"><span class="pnum">05</span><h2 data-k="h5">Pack Studio · SHA-256</h2></div>
+<p class="psub" data-k="tag5">Build, validate and sign community rule-packs with WebCrypto; verify fingerprints out-of-band (voice / Bluetooth).</p>
 <textarea id="packJson" placeholder='{ "version":1, "lang":"fa", "rules":[ {"cat":"urg","w":20,"rx":"(فوری|همین امروز)"} ] }'></textarea>
-<div class="row"><button class="act" id="goSign" data-k="sign">Validate + sign</button><button class="gh" id="goExp" data-k="exp">Export .json</button><label class="lbl gh" for="packV">✅ <span data-k="imp">Verify imported pack</span></label><input type="file" id="packV" accept=".json"></div>
+<div class="row"><button class="act" id="goSign" data-k="sign">Validate + sign</button><button class="gh" id="goExp" data-k="exp">Export .json</button><label class="lbl gh" for="packV">✅ <span data-k="imp">Verify imported pack</span></label></div>
 <div class="out" id="outPack"></div></div></section>
-<section id="m-lab"><div class="card"><h3>⚔️ Proven-Attack Lab</h3><p class="mut">Ten field samples: eight synthetic reconstructions of real scam patterns (SMS/WhatsApp/email/URL/headers) in five languages, plus two CLEAN samples to prove the suite does not cry wolf. Everything runs on-device.</p>
+<section id="m-lab"><div class="panel"><div class="phead"><span class="pnum">06</span><h2 data-k="h6">Proven-Attack Lab</h2></div>
+<p class="psub">Ten field samples: eight synthetic reconstructions of real scam patterns in five languages, plus two CLEAN samples to prove the suite does not cry wolf. Everything runs on-device.</p>
 <div id="demos"></div>
 <div class="row"><button class="warn" id="goSuite">▶ Run full suite (10 samples)</button></div>
 <pre class="con" id="con"></pre>
-<p class="mut" style="margin-top:8px">⚖️ Ethical use only: samples are reconstructions for defense training; no real victim data; responsible disclosure respected.</p></div></section>
-<section id="m-proof"><div class="card"><h3>🏆 Ethical-Hacker Drills</h3><p class="mut">Three live drills. Score 3/3 to earn the analyst eye. Answers explain the forensic reason, not just the letter.</p>
+<p class="mut" style="margin-top:9px">⚖️ Ethical use only: samples are reconstructions for defense training; no real victim data; responsible disclosure respected.</p></div></section>
+<section id="m-proof"><div class="panel"><div class="phead"><span class="pnum">07</span><h2 data-k="h7">Ethical-Hacker Drills</h2></div>
+<p class="psub">Three live drills. Score 3/3 to earn the analyst eye. Answers explain the forensic reason, not just the letter.</p>
 <div id="drill"></div><div class="out" id="drillScore"></div></div></section>
-<section id="m-work"><div class="card"><h3>🏗 Projects & ethical-hacker proof</h3><p class="mut">Every claim below is a live, inspectable artifact — not a slide.</p>
-<a class="card proj" href="https://lucas91-ssg.github.io/zihin/" target="_blank" rel="noopener"><span class="tg">LIVE · TÜRKİYE 🇹🇷</span><h4>Zihin — mental-health platform</h4><p>Security proof: AES-256-GCM on-device vault, PBKDF2 150k, zero third-party SDKs, strict CSP, clinical RBAC, KVKK-aligned.</p></a>
-<a class="card proj" href="https://lucas91-ssg.github.io/Nexusshoop/" target="_blank" rel="noopener"><span class="tg">LIVE · 5 MARKETS</span><h4>NexusShop — COD marketplace</h4><p>Security proof: no card data ever stored (cash-on-delivery + WhatsApp checkout), client-side order data, no ad trackers.</p></a>
-<a class="card proj" href="https://github.com/lucas91-ssg" target="_blank" rel="noopener"><span class="tg">CLIENT-SIDE · ZERO-KNOWLEDGE</span><h4>NeuralDefense — SME scanner</h4><p>Security proof: threat analysis, data masking and SPF/DKIM/DMARC forensics entirely in-browser; no byte leaves the device.</p></a>
-<a class="card proj" href="https://github.com/lucas91-ssg/Nexuslang" target="_blank" rel="noopener"><span class="tg">OPEN REPO · MIT</span><h4>Nexuslang — TR→Python language</h4><p>Security proof: offline transpiler with zero network calls, string-safe parser, unit-test review kit.</p></a>
-<a class="card proj" href="https://lucas91-ssg.github.io/Cyber-Foundations-Course/" target="_blank" rel="noopener"><span class="tg">IMPACT · AFGHANISTAN 🇦🇫</span><h4>Cyber Foundations — offline course</h4><p>Security proof: no accounts, no telemetry, progress only on-device, cache-first service worker, Bluetooth distribution.</p></a>
+<section id="m-work"><div class="panel"><div class="phead"><span class="pnum">08</span><h2 data-k="h8">Projects & Ethical-Hacker Proof</h2></div>
+<p class="psub">Every claim below is a live, inspectable artifact — not a slide.</p>
+<a class="panel proj" href="https://lucas91-ssg.github.io/zihin/" target="_blank" rel="noopener"><span class="tg">LIVE · TÜRKİYE 🇹🇷</span><h4>Zihin — mental-health platform</h4><p>Security proof: AES-256-GCM on-device vault, PBKDF2 150k, zero third-party SDKs, strict CSP, clinical RBAC, KVKK-aligned.</p></a>
+<a class="panel proj" href="https://lucas91-ssg.github.io/Nexusshoop/" target="_blank" rel="noopener"><span class="tg">LIVE · 5 MARKETS</span><h4>NexusShop — COD marketplace</h4><p>Security proof: no card data ever stored (cash-on-delivery + WhatsApp checkout), client-side order data, no ad trackers.</p></a>
+<a class="panel proj" href="https://github.com/lucas91-ssg" target="_blank" rel="noopener"><span class="tg">CLIENT-SIDE · ZERO-KNOWLEDGE</span><h4>NeuralDefense — SME scanner</h4><p>Security proof: threat analysis, data masking and SPF/DKIM/DMARC forensics entirely in-browser; no byte leaves the device.</p></a>
+<a class="panel proj" href="https://github.com/lucas91-ssg/Nexuslang" target="_blank" rel="noopener"><span class="tg">OPEN REPO · MIT</span><h4>Nexuslang — TR→Python language</h4><p>Security proof: offline transpiler with zero network calls, string-safe parser, unit-test review kit.</p></a>
+<a class="panel proj" href="https://lucas91-ssg.github.io/Cyber-Foundations-Course/" target="_blank" rel="noopener"><span class="tg">IMPACT · AFGHANISTAN 🇦🇫</span><h4>Cyber Foundations — offline course</h4><p>Security proof: no accounts, no telemetry, progress only on-device, cache-first service worker, Bluetooth distribution.</p></a>
 <div class="chips"><span class="chip">✅ QUALYS TRURISK FOUNDATIONS · 12/2026</span><span class="chip">UNGM #1320651</span><span class="chip">⏳ ISC2 CC</span><span class="chip">⏳ FORTINET NSE 1-3</span><span class="chip">⏳ QUALYS VMDR</span><span class="chip">🛡 DEFENSIVE RESEARCH ONLY</span></div>
 </div></section>
-<section id="m-shield"><div class="card"><h3 data-k="sh1">🛡 Your Shield Score</h3><div id="outShield"></div>
-<div class="row noprint"><button class="gh" id="goPrint" data-k="pr">Print family protocol</button></div></div>
-<div class="card" id="proto"><h3>👨‍👩‍👧 Family Cyber Protocol (v1)</h3><ul style="margin:8px 0 0 18px;font-size:13px">
+<section id="m-shield"><div class="panel card"><div class="phead"><span class="pnum">09</span><h2 data-k="sh1">Your Shield Score</h2></div><div id="outShield"></div></div>
+<div class="panel" id="proto"><h3>👨‍👩‍👧 Family Cyber Protocol (v1)</h3><ul style="margin:8px 0 0 18px;font-size:13px">
 <li>Rule 1 — Every warning message is verified on a SECOND channel before acting.</li>
 <li>Rule 2 — OTP, CVV and passwords are never spoken, typed or forwarded to anyone.</li>
 <li>Rule 3 — Official sites are typed by hand; links inside warnings are never tapped.</li>
@@ -112,7 +193,7 @@ footer{max-width:860px;margin:20px auto 0;color:var(--mut);font-size:11px;text-a
 <li>Rule 5 — One USB backup per month; one restore test per month.</li>
 <li>Rule 6 — Doubt is not rudeness. Doubt is protocol.</li></ul></div></section>
 </main>
-<footer>MIT · SCAMTONGUE v2.1 Immunity Suite · UNGM #1320651 · rule-packs & translations by the Kabul study circle (Dari) and Pakistan community (Urdu) · github.com/lucas91-ssg/scamtongue</footer>
+<footer>MIT · SCAMTONGUE v3 Immunity Suite · UNGM #1320651 · rule-packs & translations by the Kabul study circle (Dari) and Pakistan community (Urdu) · github.com/lucas91-ssg/scamtongue</footer>
 <script src="app.js"></script>
 </body>
 </html>
